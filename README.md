@@ -27,3 +27,17 @@ The Pi and the board must share a GND.
 ```sh
 cp demo/code.py /Volumes/CIRCUITPY/code.py
 ```
+
+### Triggering from a Raspberry Pi
+
+[`demo/ring_light_test.py`](demo/ring_light_test.py) runs on the main Pi and
+sends a 50 ms pulse on BCM GPIO 26 (physical pin 37) to start the demo.
+
+Wiring: Pi GPIO 26 (pin 37) -> RP2040 GP17, and Pi GND -> board GND.
+Avoid BCM GPIO 8, which is claimed by SPI0 CE0 when SPI is enabled.
+
+```sh
+python3 demo/ring_light_test.py
+```
+
+On a Pi 5, gpiozero needs the `lgpio` backend (`sudo apt install python3-lgpio`).
